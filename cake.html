@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Love 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #F5D1C8;
+    font-family: Georgia, serif;
+}
+
+.page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #F5D1C8;
+    padding: 20px;
+    text-align: center;
+}
+
+#loginPage {
+    z-index: 2;
+}
+
+.card {
+    width: 90%;
+    max-width: 420px;
+    padding: 45px 30px;
+    background: #FFF5EC;
+    border: 1px solid #EBC0BC;
+    border-radius: 25px;
+    box-shadow: 0 15px 50px #b8798350;
+    animation: appear 1s ease;
+}
+
+.heart {
+    font-size: 65px;
+    margin-bottom: 20px;
+    animation: beat 1.5s infinite;
+}
+
+.card h1 {
+    color: #A85E75;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #B78B91;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #E9BDC5;
+    border-radius: 12px;
+    outline: none;
+    background: #FFFCF8;
+    text-align: center;
+    font-size: 17px;
+}
+
+.unlock {
+    width: 100%;
+    padding: 15px;
+    margin-top: 18px;
+    border-radius: 12px;
+    background: #D990A5;
+    color: white;
+    font-size: 18px;
+    border: none;
+    cursor: pointer;
+}
+
+#error {
+    color: #B94D70;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+#cakePage {
+    display: none;
+    flex-direction: column;
+    background: #F5D1C8;
+    z-index: 1;
+}
+
+#cakeScene {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+.cake-title {
+    font-size: clamp(35px, 7vw, 65px);
+    color: #A85E75;
+    margin-bottom: 20px;
+}
+
+.cake-subtitle {
+    font-size: clamp(18px, 4vw, 25px);
+    color: #B87983;
+    margin-bottom: 45px;
+}
+
+#cakeEmoji {
+    font-size: clamp(160px, 38vw, 270px);
+    line-height: 1.2;
+    cursor: pointer;
+    display: block;
+    user-select: none;
+    transform: scale(1);
+    transition: transform .4s ease, opacity .5s ease;
+    filter: drop-shadow(0 15px 15px #A85E7544);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tap-hint {
+    margin-top: 45px;
+    font-size: clamp(20px, 4vw, 27px);
+    color: #A85E75;
+}
+
+#complaint {
+    display: none;
+    width: 100%;
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+#complaint h2 {
+    font-family: Arial, sans-serif;
+    font-size: clamp(38px, 8vw, 75px);
+    line-height: 1.8;
+    color: #A94E70;
+}
+
+#ending {
+    display: none;
+    width: 100%;
+    text-align: center;
+    animation: ending 2s ease;
+}
+
+.ending-title {
+    font-size: clamp(55px, 12vw, 100px);
+    color: #A94E70;
+    margin-bottom: 40px;
+    text-shadow: 0 5px 20px #D990A555;
+}
+
+.ending-love {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: clamp(42px, 10vw, 90px);
+    color: #C45F85;
+    text-shadow: 0 5px 20px #D990A566;
+    animation: beat 1.3s infinite;
+}
+
+.floating {
+    position: fixed;
+    pointer-events: none;
+    color: #D68FA1;
+    opacity: .4;
+    animation: float 6s infinite ease-in-out;
+    z-index: 0;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ending {
+    from {
+        opacity: 0;
+        transform: scale(.6);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes beat {
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-25px) rotate(15deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating" style="top:10%;left:10%;font-size:40px;">♡</div>
+<div class="floating" style="top:75%;left:15%;font-size:35px;">♡</div>
+<div class="floating" style="top:15%;right:12%;font-size:45px;">♡</div>
+<div class="floating" style="bottom:10%;right:15%;font-size:35px;">♡</div>
+
+<section class="page" id="loginPage">
+    <div class="card">
+        <div class="heart">💗</div>
+
+        <h1>Who is your love?</h1>
+
+        <p>A little secret is waiting for you...</p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter the secret password..."
+            onkeydown="if(event.key==='Enter') checkPassword()"
+        >
+
+        <button class="unlock" onclick="checkPassword()">
+            Unlock My Heart ♡
+        </button>
+
+        <div id="error"></div>
+    </div>
+</section>
+
+<section class="page" id="cakePage">
+
+    <div id="cakeScene">
+
+        <h1 class="cake-title">A Sweet Surprise! 🎂</h1>
+
+        <p class="cake-subtitle">
+            Make a wish & eat your cake!
+        </p>
+
+        <div id="cakeEmoji" onclick="eatCake()">🎂</div>
+
+        <p class="tap-hint">
+            Tap the cake to eat it! 😋
+        </p>
+
+    </div>
+
+    <div id="complaint">
+        <h2>
+            معزمتينيش زوجك؟<br>
+            حسبي الله 😭💔
+        </h2>
+    </div>
+
+    <div id="ending">
+        <div class="ending-title">
+            نهاية الهدية
+        </div>
+
+        <div class="ending-love">
+            بحبككك مواااح 💋❤️
+        </div>
+    </div>
+
+</section>
+
+<script>
+function checkPassword() {
+
+    const password = document
+        .getElementById("password")
+        .value.trim().toLowerCase();
+
+    const accepted = ["كوتي", "ادوم", "ادومتي"];
+
+    if (accepted.includes(password)) {
+
+        document.getElementById("loginPage").style.display = "none";
+
+        document.getElementById("cakePage").style.display = "flex";
+
+    } else {
+
+        document.getElementById("error").textContent =
+            "Wrong password! Try again 💔";
+
+    }
+}
+
+let cakeSize = 1;
+let bites = 0;
+let cakeFinished = false;
+
+function eatCake() {
+
+    if (cakeFinished) return;
+
+    bites++;
+
+    cakeSize *= 0.78;
+
+    const cake = document.getElementById("cakeEmoji");
+
+    cake.style.transform = `scale(${cakeSize})`;
+
+    if (bites >= 7) {
+
+        cakeFinished = true;
+
+        cake.style.opacity = "0";
+
+        cake.style.transform = "scale(0)";
+
+        setTimeout(() => {
+
+            document.getElementById("cakeScene").style.display = "none";
+
+            document.getElementById("complaint").style.display = "block";
+
+            setTimeout(() => {
+
+                document.getElementById("complaint").style.display = "none";
+
+                document.getElementById("ending").style.display = "block";
+
+            }, 3500);
+
+        }, 600);
+    }
+}
+</script>
+
+</body>
+</html>
